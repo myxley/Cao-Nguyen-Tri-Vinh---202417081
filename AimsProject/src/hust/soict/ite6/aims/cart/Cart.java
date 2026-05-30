@@ -1,90 +1,75 @@
-package hust.soict.it6e.aims.cart;
+package hust.soict.ite6.aims.cart;
 
-import hust.soict.ite6.aims.disc.DigitalVideoDisc;
+import hust.soict.ite6.aims.media.Media;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import javax.naming.LimitExceededException;
+import javax.swing.*;
 
 public class Cart {
 	
 	public static final int MAX_NUMBERS_ORDERED = 20;
-	private DigitalVideoDisc itemsOrdered[] = new DigitalVideoDisc[MAX_NUMBERS_ORDERED];
-	private int qtyOrder = 0;
-	public void addDigitalVideoDisc (DigitalVideoDisc disc) {
-		if (qtyOrder >= MAX_NUMBERS_ORDERED) {
-			System.out.println("Cart is full");
-			return;
-		}
-		
-		itemsOrdered[qtyOrder] = disc;
-		qtyOrder++;
-		System.out.println("The disc has been added!");
-		if(qtyOrder == MAX_NUMBERS_ORDERED) System.out.println("The cart is almost full!");
-	}
-	
-	public void removeDigitalVideoDisc (DigitalVideoDisc disc) {
-		for(int i = 0; i < qtyOrder; i++) {
-			if(itemsOrdered[i] == disc) {
-				for(int j = i + 1; j < qtyOrder; j++) {
-					itemsOrdered[j - 1] = itemsOrdered[j];
-				}
-				qtyOrder--;
-				System.out.println("The disc has been removed!");
-				return;
+	private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
+
+	public void addMedia(Media media) throws LimitExceededException {
+		if (!itemsOrdered.contains(media)) {
+			if(itemsOrdered.size() < MAX_NUMBERS_ORDERED){
+				itemsOrdered.add(media);
+				System.out.println("Added " + media.getTitle());
 			}
+			else throw new LimitExceededException("ERROR: The number of media has reached its limit");
 		}
-		
-		System.out.println("The disc is not in the cart!");
+		else JOptionPane.showMessageDialog(null, "Item already added", "Alert", JOptionPane.ERROR_MESSAGE);
+
 	}
 	
-	public void addDigitalVideoDisc(DigitalVideoDisc [] dvdList) {
-		for(int i = 0; i < dvdList.length; i++) {
-			if(qtyOrder >= MAX_NUMBERS_ORDERED) {
-				System.out.println("The cart is already full!");
-				return;
-			}
-			
-			itemsOrdered[qtyOrder] = dvdList[i];
-			qtyOrder++;
-			System.out.println("The disc has been added");
-			if(qtyOrder == MAX_NUMBERS_ORDERED) System.out.println("The cart is full!");
-		}
+	public void removeMeida (Media media) {
+		if(itemsOrdered.contains(media)) itemsOrdered.remove(media);
+		else System.out.println("This item is not in the cart yet");
 	}
-	
-	public void addDigitalVideoDisc(DigitalVideoDisc dvd1, DigitalVideoDisc dvd2) {
-		if(qtyOrder >= MAX_NUMBERS_ORDERED) System.out.println("The cart is already full!");
-		itemsOrdered[qtyOrder] = dvd1;
-		qtyOrder++;
-		itemsOrdered[qtyOrder] = dvd2;
-		qtyOrder++;
-		if(qtyOrder == MAX_NUMBERS_ORDERED) System.out.println("The cart is full!");
+
+	public void clearCart() {
+		itemsOrdered.clear();
 	}
-	
+
 	public float totalCost() {
-		float sum = 0;
-		for(int i = 0; i < qtyOrder; i++) {
-			sum += itemsOrdered[i].getCost();
+		float result = 0f;
+		for (Media media : itemsOrdered) {
+			if (media != null) result += media.getCost();
 		}
-		return sum;
+		return result;
 	}
-	
+
+	public ObservableList<Media> getItemsOrdered(){
+		return itemsOrdered;
+	}
+
+	public void displayCartItems() {
+		int count = 1;
+		for (Media media : itemsOrdered) {
+			System.out.println(count + " ".repeat(10) + media.getTitle() + " ".repeat(30 - media.getTitle().length()) + media.getCost());
+			count++;
+		}
+	}
+
+	public void sortByTitleCost() {
+		Collections.sort(itemsOrdered, Media.COMPARE_BY_TITLE_COST);
+	}
+
+	public void sortByCostTitle() {
+		Collections.sort(itemsOrdered, Media.COMPARE_BY_COST_TITLE);
+	}
+
+	public int numberOfMedias() {
+		return itemsOrdered.size();
+	}
 	public void print() {
-		System.out.println("***********************CART***********************");
+		System.out.println("*********************CART*********************");
 		System.out.println("Ordered Items:");
-		for (int i = 1; i < qtyOrder; i++) {
-			String s = itemsOrdered[i].toString();
-			System.out.println(i + 1 + ". " + s);
-		}
-		System.out.println("Total cost: " + totalCost());
-		System.out.println("***************************************************");
+		for (Media d : itemsOrdered) if (d != null) System.out.println(d.toString());
+		System.out.println("Total cost: " + totalCost() + "$");
+		System.out.println("**********************************************");
 	}
-	
-	public void SearchById(int id) {
-		boolean found  = false;
-		for(int i = 0; i < qtyOrder; i++) {
-			if(itemsOrdered[i].getId() == id) {
-				System.out.println("Found match: " + itemsOrdered[i].toString());
-				found = true;
-				break;
-			}
-		}
-		if(!found) System.out.println("No DVD found with ID " + id);
-	}
+
 }

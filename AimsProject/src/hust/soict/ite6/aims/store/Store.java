@@ -1,33 +1,28 @@
 package hust.soict.ite6.aims.store;
-import hust.soict.ite6.aims.disc.DigitalVideoDisc;
+
+import hust.soict.ite6.aims.media.Media;
+import java.util.ArrayList;
 
 public class Store {
-	
-	public static final int MAX_NUMBERED_STORE = 3000;
-	private DigitalVideoDisc itemsInStore[] = new DigitalVideoDisc[MAX_NUMBERED_STORE];
-	private int qtyInStore = 0;
-		
-	public void addDVD(DigitalVideoDisc dvd) {
-		if(qtyInStore < itemsInStore.length) {
-			itemsInStore[qtyInStore] = dvd;
-			qtyInStore++;
-			System.out.println("The DVD has been added to store!");
-		} else {
-			System.out.println("The store is already full.");
-		}
+	public static final int STORE_CAPACITY = 3000;
+	private ArrayList<Media> itemsInStore = new ArrayList<Media>();
+
+	public ArrayList<Media> getItemsInStore(){
+		return itemsInStore;
 	}
-	
-	public void removeDVD(DigitalVideoDisc dvd) {
-		for(int i = 0; i < qtyInStore; i++) {
-			if(itemsInStore[i] == dvd) {
-				for(int j = i + 1; j < qtyInStore; j++) {
-					itemsInStore[j - 1] = itemsInStore[j];
-				}
-				qtyInStore--;
-				System.out.println("The disc has been removed.");
-				return;
-			}
-		}
+
+	public void addMedia(Media media){
+		if(!itemsInStore.contains(media)) itemsInStore.add(media);
+		else System.out.println("This item is already added");
 	}
+
+	public void removeMedia(Media media){
+		itemsInStore.remove(media);
+	}
+
+	public void print(){
+		for(Media m : itemsInStore) if (m != null) System.out.println(m.toString());;
+	}
+
 }
 

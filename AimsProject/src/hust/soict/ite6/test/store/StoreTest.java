@@ -1,6 +1,6 @@
 package hust.soict.ite6.test.store;
 
-import hust.soict.ite6.aims.store.Store;
+import hust.soict.ite6.aims.store.*;
 import hust.soict.ite6.aims.disc.DigitalVideoDisc;
 
 public class StoreTest {
@@ -15,7 +15,7 @@ public class StoreTest {
 		store.addDVD(dvd2);
 		DigitalVideoDisc dvd3 = new DigitalVideoDisc("The Lion King", "Animation", "Roger Allers", 87, 19.95f);
 		store.removeDVD(dvd3);
-		
+		store.print();
 	}
 
 }
